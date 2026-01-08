@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微光書房 Glimmer Books | 在紙頁的微光中，遇見自己</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-creme: #F9F7F2;
+            --primary-green: #2C3E50;
+            --accent-brown: #A67C52;
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-creme);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        .serif {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .book-card:hover .book-overlay {
+            opacity: 1;
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-scrolled {
+            background: rgba(249, 247, 242, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* 隱藏滾動條但保留功能 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-creme);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d1d1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導航欄 -->
+    <nav id="main-nav" class="fixed w-full z-50 transition-all duration-300 px-6 py-4 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="serif text-2xl font-bold tracking-widest text-primary-green scroll-link">微光書房</a>
+            <div class="hidden md:flex space-x-8 text-sm tracking-widest uppercase">
+                <a href="#about" class="hover:text-accent-brown transition scroll-link">關於我們</a>
+                <a href="#featured" class="hover:text-accent-brown transition scroll-link">店長選書</a>
+                <a href="#blind-box" class="hover:text-accent-brown transition scroll-link">心情選書</a>
+                <a href="#contact" class="hover:text-accent-brown transition scroll-link">尋找微光</a>
+            </div>
+            <!-- 行動版選單按鈕 -->
+            <button class="md:hidden text-primary-green" id="menu-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- 行動版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md absolute top-full left-0 w-full border-t border-gray-100 flex flex-col p-6 space-y-4 shadow-xl">
+            <a href="#about" class="serif text-lg scroll-link">關於我們</a>
+            <a href="#featured" class="serif text-lg scroll-link">店長選書</a>
+            <a href="#blind-box" class="serif text-lg scroll-link">心情選書</a>
+            <a href="#contact" class="serif text-lg scroll-link">尋找微光</a>
+        </div>
+    </nav>
+
+    <!-- 首屏區塊 -->
+    <header class="hero-gradient h-screen flex items-center justify-center text-center text-white px-4">
+        <div class="fade-in">
+            <h1 class="serif text-4xl md:text-6xl mb-6 tracking-widest">在紙頁的微光中</h1>
+            <p class="text-lg md:text-xl font-light mb-8 max-w-2xl mx-auto leading-relaxed">
+                遇見尚未拆封的自己。我們精心挑選每一本進入書房的文字，等待與你的靈魂共鳴。
+            </p>
+            <a href="#featured" class="inline-block border border-white px-8 py-3 hover:bg-white hover:text-black transition-all duration-300 tracking-widest scroll-link">
+                探索選書
+            </a>
+        </div>
+    </header>
+
+    <!-- 品牌故事 -->
+    <section id="about" class="py-24 px-6 max-w-4xl mx-auto text-center">
+        <h2 class="serif text-3xl mb-12 relative inline-block">
+            經營理念
+            <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-px bg-yellow-700"></span>
+        </h2>
+        <p class="text-lg leading-loose text-gray-700 font-light italic">
+            「微光書房不只是賣書的地方，而是一座城市的靈魂據點。」<br>
+            我們相信，在這個螢幕光亮過剩的時代，紙張散發出的微弱光芒，反而更能指引內心的方向。這裡沒有嘈雜的促銷，只有木頭的香氣與安靜的思考空間。
+        </p>
+    </section>
+
+    <!-- 店長選書 -->
+    <section id="featured" class="py-24 bg-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <h2 class="serif text-3xl mb-2">店長選書</h2>
+                    <p class="text-gray-400">Curated Picks by Manager</p>
+                </div>
+                <a href="#" class="text-sm border-b border-gray-300 pb-1 hover:border-accent-brown transition">查看更多</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- 書本卡片 1 -->
+                <div class="book-card group cursor-pointer">
+                    <div class="relative overflow-hidden mb-6 aspect-[3/4] bg-gray-100 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" alt="昨日之河" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="book-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center p-8">
+                            <p class="text-white text-sm leading-relaxed text-center italic">
+                                「這本書適合在只有一盞檯燈的深夜閱讀。作者的文字冷冽卻充滿包容。」
+                            </p>
+                        </div>
+                    </div>
+                    <h3 class="serif text-xl mb-1">昨日之河</h3>
+                    <p class="text-gray-500 text-sm">林微光 著</p>
+                </div>
+
+                <!-- 書本卡片 2 -->
+                <div class="book-card group cursor-pointer">
+                    <div class="relative overflow-hidden mb-6 aspect-[3/4] bg-gray-100 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80" alt="安靜的力量" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="book-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center p-8">
+                            <p class="text-white text-sm leading-relaxed text-center italic">
+                                「在喧囂的世界裡，找回內心的指南針。」
+                            </p>
+                        </div>
+                    </div>
+                    <h3 class="serif text-xl mb-1">安靜的力量</h3>
+                    <p class="text-gray-500 text-sm">Pico Iyer 著</p>
+                </div>
+
+                <!-- 書本卡片 3 -->
+                <div class="book-card group cursor-pointer">
+                    <div class="relative overflow-hidden mb-6 aspect-[3/4] bg-gray-100 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&w=800&q=80" alt="微光日常" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="book-overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex items-center justify-center p-8">
+                            <p class="text-white text-sm leading-relaxed text-center italic">
+                                「紀錄了書店裡發生的 100 個溫暖瞬間。」
+                            </p>
+                        </div>
+                    </div>
+                    <h3 class="serif text-xl mb-1">微光日常</h3>
+                    <p class="text-gray-500 text-sm">書房編輯部 著</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 盲盒心情選書 -->
+    <section id="blind-box" class="py-24 px-6 bg-[#F2EFE9]">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="serif text-3xl mb-4">心情選書</h2>
+            <p class="text-gray-600 mb-12">此刻的你，感覺如何？讓我們為你挑選一本心靈處方箋。</p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="recommendBook('憂鬱')" class="px-6 py-2 border border-gray-400 rounded-full hover:bg-primary-green hover:text-white transition">有些憂鬱</button>
+                <button onclick="recommendBook('疲憊')" class="px-6 py-2 border border-gray-400 rounded-full hover:bg-primary-green hover:text-white transition">感到疲憊</button>
+                <button onclick="recommendBook('平靜')" class="px-6 py-2 border border-gray-400 rounded-full hover:bg-primary-green hover:text-white transition">內心平靜</button>
+                <button onclick="recommendBook('好奇')" class="px-6 py-2 border border-gray-400 rounded-full hover:bg-primary-green hover:text-white transition">充滿好奇</button>
+            </div>
+
+            <div id="recommendation-result" class="hidden animate-fade-in bg-white p-8 shadow-lg max-w-md mx-auto rounded-lg">
+                <p id="recommend-text" class="serif text-lg text-accent-brown mb-2"></p>
+                <h4 id="recommend-title" class="text-2xl font-bold mb-4"></h4>
+                <p id="recommend-desc" class="text-gray-600 text-sm italic"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡與資訊 -->
+    <section id="contact" class="py-24 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+        <div>
+            <h2 class="serif text-3xl mb-8">尋找微光</h2>
+            <div class="space-y-6 text-gray-700 font-light">
+                <div class="flex items-start space-x-4">
+                    <span class="text-accent-brown">地址</span>
+                    <p>台北市大安區某個安靜的轉角二樓 (近捷運大安站)</p>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <span class="text-accent-brown">時間</span>
+                    <p>13:00 - 21:00 (週一及公定假日公休)</p>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <span class="text-accent-brown">信箱</span>
+                    <p>hello@glimmerbooks.com</p>
+                </div>
+            </div>
+            <div class="mt-12 flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-primary-green">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-primary-green">Facebook</a>
+                <a href="#" class="text-gray-400 hover:text-primary-green">Spotify Playlist</a>
+            </div>
+        </div>
+        <div class="h-80 bg-gray-200 rounded-lg overflow-hidden grayscale contrast-125">
+            <!-- 這裡可以嵌入 Google Maps -->
+            <img src="https://images.unsplash.com/photo-1524850041227-6177e4f4f3cd?auto=format&fit=crop&w=800&q=80" alt="地圖佔位" class="w-full h-full object-cover">
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="py-12 bg-white border-t border-gray-100 text-center">
+        <p class="serif text-xl mb-4 tracking-tighter">微光書房 Glimmer Books</p>
+        <p class="text-xs text-gray-400 uppercase tracking-widest">© 2024 Crafted with Love for Independent Readers</p>
+    </footer>
+
+    <script>
+        // 導航欄滾動效果：切換背景顏色
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // 捲動偏移量處理
+        const navHeight = 80; // 預估導航欄高度
+
+        // 選取所有具備 scroll-link 類別的錨點
+        document.querySelectorAll('.scroll-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                
+                // 如果是首頁連結（#），捲動到最上方
+                if (targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        
+                        // 關閉行動版選單（如果有開啟）
+                        document.getElementById('mobile-menu').classList.add('hidden');
+
+                        // 計算目標位置並減去導航欄高度作為偏移
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // 行動版選單切換
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // 簡單的心情選書邏輯
+        function recommendBook(mood) {
+            const resultDiv = document.getElementById('recommendation-result');
+            const title = document.getElementById('recommend-title');
+            const desc = document.getElementById('recommend-desc');
+            const text = document.getElementById('recommend-text');
+
+            const database = {
+                '憂鬱': { title: '《失落的幸福經典》', desc: '「這本書能溫柔地接住你的每一滴淚水。」', label: '店長為你挑選：' },
+                '疲憊': { title: '《放慢速度的勇氣》', desc: '「暫時把世界關在門外，你只需要跟自己相處。」', label: '這適合現在的你：' },
+                '平靜': { title: '《瓦爾登湖》', desc: '「讓純淨的文字引領你進入更深層的寂靜。」', label: '與你的氣質相符：' },
+                '好奇': { title: '《宇宙的最後三分鐘》', desc: '「展開一場超越時空的宏大想像之旅。」', label: '推薦給充滿探求心的你：' }
+            };
+
+            const book = database[mood];
+            text.innerText = book.label;
+            title.innerText = book.title;
+            desc.innerText = book.desc;
+
+            resultDiv.classList.remove('hidden');
+            
+            // 推薦結果展示後的平滑捲動，並考慮導航欄偏移
+            setTimeout(() => {
+                const offsetPosition = resultDiv.getBoundingClientRect().top + window.pageYOffset - (window.innerHeight / 2) + (resultDiv.offsetHeight / 2);
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
